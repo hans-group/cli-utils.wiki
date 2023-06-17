@@ -105,3 +105,18 @@ Options:
   -V, --version                Print version
 ```
 
+### `symmetrize_poscar`
+
+```console
+user@server:~$ symmetrize_poscar --help
+Symmetrize POSCAR file
+
+Usage: symmetrize_poscar [OPTIONS] --input <INPUT>
+
+Options:
+  -i, --input <INPUT>      Input POSCAR file
+  -s, --symprec <SYMPREC>  Tolernace for symmetry detection [default: 1e-6]
+  -h, --help               Print help
+  -V, --version            Print version
+```
+
