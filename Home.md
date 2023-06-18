@@ -62,7 +62,7 @@ user@server:~$ submit_orca -d myjob -J optimize_mol -p g4 -n 16 --node n094 -r
 
 ### `submit_vasp`
 
-See separate guide.
+See separate guide [here](https://github.com/hans-group/cli-utils/wiki/Guide-to-submit_vasp).
 
 ### `vasp_mdstat`
 
