@@ -5,6 +5,15 @@ Welcome to the cli-utils wiki!
 ### `gotojob`
 
 ```console
+user@server:~$ gotojob
+gotojob
+gotojob v0.1.0 by Minjoon Hong
+change current directory to working directory of a slurm job
+usage: gotojob [SLURM_JOBID]
+```
+
+Example:
+```console
 user@server:~$ gotojob 100000 # go to submission directory of job 100000
 ```
 
@@ -24,13 +33,40 @@ Options:
   --help                    Show this message and exit.
 ```
 
+Example:
+```console
+user@server:~$ animate_vibmode_orca -s 1.0 -n 10  # Use 10 points for aniamation, where norm of displacement is 1.0
+```
+
 ### `submit_orca`
 
-TODO
+```console
+user@server:~$ submit_orca --help
+Usage: submit_orca [OPTIONS]
+
+Options:
+  -d, --calc-dir <CALC_DIR>                      [default: .]
+  -J, --job-name <JOB_NAME>                      Job name
+  -p, --partition <PARTITION>                    Partition name [default: g4]
+  -n, --num-tasks-per-node <NUM_TASKS_PER_NODE>  Number of tasks per node [default: 32]
+      --node <NODE>                              Name of node. Optional
+  -r, --remove-tdir                              Remove temporary directory
+      --dry                                      Do not submit job
+  -h, --help
+```
+
+Example:
+```console
+user@server:~$ submit_orca -d myjob -J optimize_mol -p g4 -n 16 --node n094 -r
+```
+
+### `submit_vasp`
+
+See separate guide.
 
 ### `vasp_mdstat`
 
-TODO
+Just run command `vasp_mdstat`, and it will produce `T.png`, `PE.png`, `KE.png`, `Etot.png`, and `data.txt`.
 
 ### `check_ef_vasp`
 
@@ -69,6 +105,13 @@ Options:
           Print version
 ```
 
+Example:
+```console
+user@server:~$ kpointsgen -g G -n 7 7 1  # 7 x 7 x 1 Gamma-centered grid
+user@server:~$ kpointsgen -g G -d 4.0    # Gamma-centerd grid with density = 4.0 Å
+user@server:~$ kpointsgen -g G -n 7 7 1 -d 4.0    # ERROR! -n and -d cannot be used simultaneously
+```
+
 ### `pos2pot`
 
 ```console
@@ -85,6 +128,20 @@ Options:
   -V, --version                    Print version
 ```
 
+Before using, the user should set environment variable `POTCAR_PATH_PREFIX` in the file `~/.bashrc` or `~/.zshrc` or etc.
+For example, in `.bashrc`:
+```bash
+export POTCAR_PATH_PREFIX=$HOME/POTCAR  # May differ
+```
+In the directory `POTCAR_PATH_PREFIX`, there should be subdirectories that contains POTCAR file for each element. ex)`Cu`, `O`, ...
+
+Example:
+```console
+user@server:~$ pos2pot  # Automatic mode
+user@server:~$ pos2pot -p myfile.vasp  # custom path for POSCAR file
+user@server:~$ pos2pot -m  # prompts user to select PAW POTCARs
+user@server:~$ pos2pot -m -p Pt=Pt,O=O # specify the POTCARs to select in command-line
+```
 
 ### `ndstat`
 
