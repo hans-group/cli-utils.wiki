@@ -178,6 +178,18 @@ Options:
 ```
 
 ### `vasp_set`
+```console
+user@server:~$ vasp_set --help
+Usage: vasp_set [OPTIONS]
+
+  Setting up input files for VASP calculation.
+
+Options:
+  -d, --directory TEXT      calculation directory
+  -s, --vasp_settings TEXT  vasp parameters settings TOML file
+  --help                    Show this message and exit.
+```
+Example: `input_params.toml`
 ```
 [incar]
 algo = "Fast"
